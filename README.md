@@ -2,6 +2,8 @@
 
 Describe a collection in one sentence, see a wall of variations, then star two images to breed the next generation. [繁體中文](README.zh-TW.md)
 
+Free and MIT licensed. No Codex? You can still try it. Variloom draws geometric tiles on your computer so you can walk through the whole flow. When you use Codex for real images, your prompts go to Codex and count against your plan quota.
+
 ![Forty Taiwanese heritage tiles in one consistent style](docs/hero.jpg)
 
 Forty tiles from [one recipe](examples/tiles.json), generated with `--source codex`. Same glaze, same light, no two alike.
@@ -12,24 +14,26 @@ Forty tiles from [one recipe](examples/tiles.json), generated with `--source cod
 
 ## Run from GitHub
 
-Use Node.js 20+ and Git in a writable folder. Variloom is not published on npm.
+Install Node.js 20+ and Git, then open a terminal in the folder where you want the files. On Windows, type `cmd` in the File Explorer address bar and press Enter. Variloom is not published on npm.
 
 ```sh
 npx github:ppcvote/variloom
 ```
 
-1. At **What would you like a wall of?**, type `perfume bottles, 8`. Omit the count for 12. The recipe is saved locally. If Codex is signed in, review the pending count and plan quota notice. Type `y` to send prompts to Codex. Enter or no detected login gives you local geometric mock tiles to try the workflow.
-2. Open the printed `out/<batch>/board.html`. Click an image to enlarge, use ← and → to compare visible images, then Esc to return. Star at least two. The browser saves stars per batch when local storage is available.
+1. At **What would you like a wall of?**, type `perfume bottles, 8`. Omit the count for 12. The recipe is saved locally. If Codex is signed in, review the pending count and plan quota notice. Type `y` to send prompts to Codex. Enter or no detected login gives you local geometric mock tiles to try the workflow. For real images, install the Codex CLI and sign in first.
+2. Open the printed `out/<batch>/board.html`. `<batch>` is a folder name made for you. Find the file in your file manager and double-click it to open it in your browser. Click an image to enlarge, use ← and → to compare visible images, then Esc to return. Click ☆ on an image to star it, and star at least two. The browser saves stars per batch when local storage is available.
 
 ![Two stars on the first wall](docs/gen1.jpg)
 
-3. Click **Copy breed command** and paste it into your terminal in the folder containing `out/`. It includes your picks and writes `next.json`. Run the following command to see the children. Change `mock` to `codex` for real images and confirm the new count.
+These tiles came from Codex. In mock mode you will see geometric shapes instead.
+
+3. Click **Copy breed command** and paste it into your terminal in the folder containing `out/`, then press Enter. It includes your picks and writes `next.json`. If it says the file exists, add `--out another.json` to the end and use that name below. Run the following command to see the children. If you are signed in to Codex, change `mock` to `codex` for real images and confirm the new count.
 
 ```sh
 npx github:ppcvote/variloom run next.json --source mock
 ```
 
-4. Open the new board. Each child shows its parents’ thumbnails and numbers. Expand **Traits & prompt** to trace each choice.
+4. The second generation gets its own board. Open the newly printed path. Refreshing the first board will not show it. Each child shows its parents’ thumbnails and numbers. Expand **Traits & prompt** to trace each choice.
 
 ![Second generation with parents shown below each image](docs/gen2.jpg)
 ![From a sentence to a second generation](docs/demo.gif)
@@ -70,6 +74,8 @@ After a failure, repeat the same run. The recipe, expanded jobs, source and rele
 ## Recipes
 
 Try [letterpress posters](examples/letterpress.json) for type and ink, [perfume bottles](examples/perfume.json) for glass and light, or [hiking badges](examples/badges.json) for embroidered landscapes. Enter one of those subjects at the first prompt, or download the JSON into your working folder to edit it. See also [Taiwanese tiles](examples/tiles.json), [paper skyline](examples/skyline.json) and [cats at work](examples/cats.json).
+
+Eight more to edit. So far their format has only been checked with `--dry`, not rendered with a real tool. In English: [coffee bag stickers](examples/coffee-bag-stickers.json), [mineral specimens](examples/mineral-specimens-grid.json), [verb flashcards](examples/everyday-verb-flashcards.json) and [Valentine wax seals](examples/valentines-wax-seals.json). In Traditional Chinese: [bakery menu drawings](examples/bakery-menu-drawings.json), [tea cups](examples/ceramic-tea-cups.json), [leaf cards](examples/botanical-leaf-cards.json) and [2027 Year of the Goat paper cuttings](examples/lny-2027-window-cutouts.json).
 
 ```json
 {

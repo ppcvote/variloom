@@ -1,0 +1,16 @@
+{
+  "topic": "Embossed wax seals for Valentine's Day letters and gift wrapping",
+  "style": "Single embossed sealing-wax stamp photographed straight-on from directly above in soft directional window light from the upper left to reveal raised relief edges and glossy wax texture. Placed centered on textured pale cotton stationery paper as a clean neutral background, with generous empty margin all around the seal. No text, initials, monograms, logos, or trademarks.",
+  "seed": 214,
+  "count": 24,
+  "axes": {
+    "emblem": [{"value": "twinned botanical hearts", "weight": 2}, "folded origami dove", "blooming single rose", "crossed ribbon bow", "crescent moon with tiny stars"],
+    "wax_color": ["deep crimson red", "blush rose pink", "antique champagne gold", "burgundy plum", "ivory pearl"],
+    "edge": ["organic melted blob", "neat circular rim", "pressed dried petal edge", "lightly chipped antique rim"],
+    "finish": ["smooth satin sheen", "fine gold-leaf flecks", "marbled two-tone swirl", "matte chalky wax"],
+    "ribbon": ["raw silk ribbon tucked underneath", "thin linen twine loop", "single dried baby-breath sprig", "solo seal without ribbon"]
+  },
+  "exclude": [
+    {"finish": "fine gold-leaf flecks", "wax_color": "antique champagne gold"}
+  ]
+}

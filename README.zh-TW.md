@@ -2,6 +2,8 @@
 
 用一句話做出一整牆的設計，挑兩張標星，就能混合你喜歡的特徵，繁殖出下一代。[English](README.md)
 
+工具免費，MIT 授權。沒有 Codex 也能先試，會在你的電腦上畫幾何色塊，讓你走完整個流程。用 Codex 生真圖時，提示詞會送到 Codex，並使用你的方案額度。
+
 ![四十片風格一致的台灣老磁磚](docs/hero.jpg)
 
 四十片磁磚出自[同一張配方](examples/tiles.json)，用 `--source codex` 產生。釉色和光線一致，花紋沒有重複。
@@ -12,24 +14,26 @@
 
 ## 從 GitHub 執行
 
-準備 Node.js 20 以上和 Git，在你能寫入檔案的資料夾執行。Variloom 尚未發布到 npm。
+先裝好 Node.js 20 以上和 Git，再到你想存檔的資料夾打開終端機。在 Windows，可以在檔案總管的網址列輸入 `cmd` 再按 Enter。Variloom 尚未發布到 npm。
 
 ```sh
 npx github:ppcvote/variloom
 ```
 
-1. 看到「你想要一整牆的什麼？」時，輸入 `香水瓶，8 張`。沒寫張數就預設 12 張。配方會存到本機。若偵測到你已登入 Codex，先看待產生的張數和方案額度提醒，輸入 `y` 才會送出提示詞。按 Enter 或未偵測到登入時，會用 mock 在本機畫幾何色塊，讓你先試流程。
-2. 打開終端機列出的 `out/<批次>/board.html`。點圖放大，用 ← 和 → 切換篩選後的圖片，按 Esc 返回。挑至少兩張標星。只要瀏覽器允許本機儲存，重新整理同一批看板就會保留星選。
+1. 看到「你想要一整牆的什麼？」時，輸入 `香水瓶，8 張`。沒寫張數就預設 12 張。配方會存到本機。若偵測到你已登入 Codex，先看待產生的張數和方案額度提醒，輸入 `y` 才會送出提示詞。按 Enter 或未偵測到登入時，會用 mock 在本機畫幾何色塊，讓你先試流程。想生真圖，要先自己裝好並登入 Codex CLI。
+2. 打開終端機列出的 `out/<批次>/board.html`。`<批次>` 是自動取的資料夾名，用檔案總管找到檔案，點兩下就會在瀏覽器打開。點圖放大，用 ← 和 → 切換篩選後的圖片，按 Esc 返回。按圖片上的 ☆ 標星，至少挑兩張。只要瀏覽器允許本機儲存，重新整理同一批看板就會保留星選。
 
 ![在第一代看板選兩張圖](docs/gen1.jpg)
 
-3. 按「複製繁殖指令」，回到 `out/` 所在的資料夾，在終端機貼上執行。指令已包含星選編號，會寫出 `next.json`。接著執行下面這行。想用 Codex 生圖，把 `mock` 改成 `codex`，再確認張數。
+這張是用 Codex 生的磁磚。用 mock 時，你看到的會是幾何色塊。
+
+3. 按「複製繁殖指令」，回到 `out/` 所在的資料夾，在終端機貼上，按 Enter。指令已包含星選編號，會寫出 `next.json`。如果說檔案已經存在，在指令最後加上 `--out another.json`，下面那行也改用這個檔名。接著執行下面這行。已經登入 Codex 的，可以把 `mock` 改成 `codex` 生真圖，再確認張數。
 
 ```sh
 npx github:ppcvote/variloom run next.json --source mock
 ```
 
-4. 打開新看板，每張圖下方都會列出親代縮圖和編號。展開「特徵與提示詞」就能追溯每個特徵的來源。
+4. 第二代會存成另一個看板。照終端機新列出的路徑打開，重新整理第一代的頁面不會出現。每張圖下方都會列出親代縮圖和編號。展開「特徵與提示詞」就能追溯每個特徵的來源。
 
 ![第二代作品與親代縮圖](docs/gen2.jpg)
 ![從一句話到第二代的操作示範](docs/demo.gif)
@@ -40,7 +44,7 @@ npx github:ppcvote/variloom run next.json --source mock
 
 所有入選圖都用同一種配色，下一代就會保留它。瓶身等有分歧的軸會從入選值混搭。一張圖最多突變一個有分歧的軸，從原配方挑一個親代都沒用過的值。目標約每百張有十五張突變，有候選值時按比例向上取整。小家族可能只剩突變可選。
 
-展開「特徵與提示詞」可以看家譜。每個特徵旁有來源編號，✦ 代表突變。一張圖可以有多個親代。繁殖會沿用限制、排除和親代完全相同的組合。如果張數不足，試著挑幾張在不同軸上有差異的圖。要再繁殖一代，在新看板再按「複製繁殖指令」。也可以按「匯出星選」備份，把最新的 `stars.json` 放在與 `out/` 同一層，執行 `npx github:ppcvote/variloom breed stars.json --out third.json`。這個流程混合的是提示詞裡的特徵，實際畫面由生圖工具決定。
+展開「特徵與提示詞」可以看家譜。每個特徵旁有來源編號，✦ 代表突變。一張圖可以有多個親代。繁殖會沿用限制、排除和親代完全相同的組合。組合不夠時，這一批的張數會變少。試著挑幾張在不同軸上有差異的圖。要再繁殖一代，在新看板再按「複製繁殖指令」。也可以按「匯出星選」備份，把最新的 `stars.json` 放在與 `out/` 同一層，執行 `npx github:ppcvote/variloom breed stars.json --out third.json`。這個流程混合的是提示詞裡的特徵，實際畫面由生圖工具決定。
 
 ## 更多作品牆
 
@@ -71,9 +75,29 @@ npx github:ppcvote/variloom run next.json --source mock
 
 輸入[活字海報](examples/letterpress.json)試字陣和套色、[香水瓶](examples/perfume.json)試瓶身和光影，或用[登山徽章](examples/badges.json)搭配山景和繡框。你也可以把 JSON 下載到工作資料夾，直接修改配方。另有[台灣老磁磚](examples/tiles.json)、[紙雕城市天際線](examples/skyline.json)與[貓咪職業圖鑑](examples/cats.json)。
 
+還有八張可以直接拿去改，目前只用 `--dry` 檢查過格式，還沒用真的生圖工具跑過：[麵包店菜單插圖](examples/bakery-menu-drawings.json)、[手拉坏茶杯](examples/ceramic-tea-cups.json)、[葉片圖卡](examples/botanical-leaf-cards.json)、[2027 羊年窗花](examples/lny-2027-window-cutouts.json)是中文，[咖啡袋貼紙](examples/coffee-bag-stickers.json)、[礦物標本](examples/mineral-specimens-grid.json)、[動詞圖卡](examples/everyday-verb-flashcards.json)、[情人節封蠟](examples/valentines-wax-seals.json)是英文。
+
+```json
+{
+  "topic": "種子圖書館標籤",
+  "style": "{{print 赭褐}}。正面視角，素色背景。",
+  "count": 3,
+  "seed": 17,
+  "fragments": {
+    "ink": { "params": ["tone"], "text": "{{$tone}}油墨" },
+    "print": { "params": ["color"], "text": "木刻版畫，{{ink $color}}" }
+  },
+  "axes": {
+    "植物": ["亞麻", {"value": "罌粟", "weight": 2}],
+    "外框": ["橢圓", "長方形"]
+  },
+  "exclude": [{"植物": "亞麻", "外框": "橢圓"}]
+}
+```
+
 - `topic` 和 `style` 固定不變。`axes` 有 1 到 12 個軸，每軸有 1 到 128 個展開後相異的值。軸名以文字或底線開頭，也可以包含數字和連字號。`seed` 是整數，`count` 是 1 到 1000。
-- `fragments` 裡每個片段有 `params` 和 `text`。用 `{{finish 象牙白}}` 傳入參數，多個參數用空白分隔。`{{$tone}}` 插入參數，`{{glaze $tone}}` 傳給另一個片段。軸值也能用片段。
-- `exclude` 每個物件列出一組不能同時出現的值，請填展開前的原文。軸值可以寫成 `{"value":"玉蘭","weight":3}`。權重預設為 1，必須大於 0 且不超過 1000。
+- `fragments` 裡每個片段有 `params` 和 `text`。用 `{{print 赭褐}}` 傳入參數，多個參數用空白分隔。`{{$tone}}` 插入參數，`{{ink $color}}` 傳給另一個片段。軸值也能用片段。
+- `exclude` 每個物件列出一組不能同時出現的值，請填展開前的原文。軸值可以寫成 `{"value":"罌粟","weight":2}`。權重預設為 1，必須大於 0 且不超過 1000。
 - 選圖時會優先涵蓋沒出現的值，再考慮新配對與權重。組合太多就用固定種子抽一批候選，無法保證涵蓋所有值或精確比例。同版本、配方和種子能重現提示詞與工作種子。實際生圖可能不同。
 - `family` 由繁殖指令寫入。配方無法指定執行指令、生圖來源或輸出位置。使用別人分享的配方時，請先用 `--dry` 讀過提示詞。
 
@@ -108,4 +132,4 @@ npx github:ppcvote/variloom run next.json --source mock
 
 請參閱[貢獻指南](CONTRIBUTING.md)與[版本紀錄](CHANGELOG.md)。執行 `npm test`。執行和測試都不需要額外套件。[MIT 授權](LICENSE)
 
-想用說的操作，請把[技能檔](skill/SKILL.md)複製到 [Codex](https://developers.openai.com/codex/skills/) 的 `.agents/skills/variloom/SKILL.md` 或 [Claude Code](https://code.claude.com/docs/en/skills) 的 `.claude/skills/variloom/SKILL.md`。試著說「用 Variloom 做 24 張紙雕城市，保留夕陽光，先看色塊」。
+想用對話或語音操作，請把[技能檔](skill/SKILL.md)複製到 [Codex](https://developers.openai.com/codex/skills/) 的 `.agents/skills/variloom/SKILL.md` 或 [Claude Code](https://code.claude.com/docs/en/skills) 的 `.claude/skills/variloom/SKILL.md`。試著說「用 Variloom 做 24 張紙雕城市，保留夕陽光，先看色塊」。

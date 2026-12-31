@@ -1,0 +1,17 @@
+{
+  "topic": "Round die-cut packaging stickers for small-batch roasted coffee bags",
+  "style": "{{sticker kraft-flecked}}, photographed straight-on from directly above in even diffused studio light. Flat neutral light-grey backdrop with generous empty margin around the whole circular sticker. Crisp ink edges and visible matte paper fiber texture. No text, letters, numbers, logos, or trademarks.",
+  "seed": 512,
+  "count": 30,
+  "fragments": {
+    "stock": { "params": ["finish"], "text": "matte uncoated {{$finish}} sticker paper" },
+    "sticker": { "params": ["kind"], "text": "Single die-cut circular packaging sticker on {{stock $kind}}" }
+  },
+  "axes": {
+    "motif": ["single coffee cherry branch", "stovetop coffee brewer", "mountain ridge at dawn", "hand-pour gooseneck kettle", "folded filter cone"],
+    "palette": ["terracotta and bone white", "forest green and ochre", "navy blue and cream", "espresso brown and apricot"],
+    "border": ["scalloped trim", "double thin ring", "dotted ring", "clean circular edge"],
+    "texture": ["coarse linocut grain", "subtle halftone ink speckle", "flat screenprint matte", "soft woodblock ink"],
+    "accent": ["tiny rising steam curls", "scattered small stars", "fine sunburst rays", "plain open field"]
+  }
+}

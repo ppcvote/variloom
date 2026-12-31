@@ -1,0 +1,12 @@
+{
+  "topic": "Language-learning picture flashcards depicting everyday actions with simple wooden mannequins",
+  "style": "Clean educational flashcard illustration of a single articulated pale beechwood figure performing one clear action, paired with matte gouache-textured props. Straight-on eye-level full-body view in bright even daylight from upper left with soft minimal shadows. Plain warm off-white paper background with generous empty margin on all four sides. No text, speech bubbles, arrows, logos, or trademarks.",
+  "seed": 721,
+  "count": 24,
+  "axes": {
+    "action": ["pouring water into a cup", "climbing a short step ladder", "sweeping with a broom", "carrying a stack of boxes", "planting a small seedling", "folding a cloth towel"],
+    "prop_color": ["mustard yellow", "muted teal", "coral red", "slate blue"],
+    "setting_cue": ["low wooden stool nearby", "simple arched doorway behind", "small potted plant beside", "no extra scenery"],
+    "ground": ["thin oval shadow patch", "small square floor tile", "simple stepped plinth", "clean ground line"]
+  }
+}

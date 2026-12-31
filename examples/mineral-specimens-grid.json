@@ -1,0 +1,16 @@
+{
+  "topic": "Natural mineral crystal specimens cataloged for a hundred-tile collector wall",
+  "style": "Single natural mineral specimen centered in a square macro studio photograph, eye-level slightly angled fifteen degrees from above. Soft overhead diffused light with a gentle rim highlight catching crystal facets and rough matrix rock. Seamless matte charcoal backdrop with wide uniform negative space around the specimen for wall-grid display. No text, catalog labels, logos, or trademarks.",
+  "seed": 907,
+  "count": 100,
+  "axes": {
+    "habit": ["hexagonal prism cluster", "cubic interlocking blocks", "radiating needle fan", "tabular blade stack", "botryoidal rounded domes"],
+    "color": ["deep amethyst purple", "pale seafoam green", "smoky honey amber", "cobalt midnight blue", "rose quartz pink"],
+    "luster": ["vitreous glassy sheen", "silky fibrous glow", "pearly translucent edge", "matte frosted crust"],
+    "matrix": ["dark basalt rock base", "pale limestone chunk", "white quartz bed", "floating solo cluster"],
+    "size_ratio": ["tall slender spire", "compact squat mound", "asymmetric tilted twin", "wide low crystal carpet"]
+  },
+  "exclude": [
+    {"habit": "botryoidal rounded domes", "size_ratio": "tall slender spire"}
+  ]
+}
