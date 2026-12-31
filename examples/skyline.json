@@ -1,0 +1,13 @@
+{
+  "topic": "Paper-cut city skyline folded from a single accordion book",
+  "style": "Six paper planes in a shallow wooden box. Visible cut edges, matte stock, straight-on square framing. No text.",
+  "seed": 61,
+  "count": 24,
+  "axes": {
+    "horizon": ["ridge of water towers", "staircase apartments", "harbor cranes", "domed market halls"],
+    "foreground": ["viaduct arches", "canal boats", "rows of laundry"],
+    "stock": ["coal and pale gold", "blueberry and mint", "copper and cream"],
+    "light": ["sunrise from the left", "amber backlight", "blue hour from above"]
+  },
+  "exclude": [{"foreground": "canal boats", "horizon": "ridge of water towers"}]
+}

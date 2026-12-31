@@ -1,0 +1,12 @@
+{
+  "topic": "Perfume bottle studies for a coastal fragrance",
+  "style": "One unbranded glass bottle on a seamless warm grey plinth. Square studio photograph, level camera, whole silhouette visible, a narrow white reflection down the left edge. No labels or lettering.",
+  "seed": 83,
+  "count": 12,
+  "axes": {
+    "body": ["low pebble with a thumbprint hollow", "tall triangular prism on a thick foot", "flat circular flask with an off-centre neck", "stack of three graduated square slabs"],
+    "glass": ["clear sea green with suspended bubbles", "frosted amber with one polished window", "smoky violet with deep vertical flutes", "pale pink fading to transparent at the base"],
+    "stopper": ["slim brushed steel cylinder", "oversized black ceramic sphere", "flat disc of pale end grain wood", "rough wedge of white stone"],
+    "shadow": ["a long diagonal blade of light", "a pool of rippling light under the base", "tight soft contact shadow in diffuse daylight"]
+  }
+}

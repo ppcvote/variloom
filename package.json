@@ -1,0 +1,11 @@
+{
+  "name": "variloom",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": { "variloom": "bin/variloom.js" },
+  "files": ["bin", "src", "examples", "skill", "README.zh-TW.md", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node scripts/check.js" }
+}
